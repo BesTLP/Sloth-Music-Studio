@@ -114,7 +114,12 @@ body {
   opacity: 1;
 }
 
-/* Center vertical 1px divider line matching Mockups 02-04 & unified split across all PRD subpages */
+/* In runtime full-viewport mode, LayerRenderer renders a 100vh outer column divider instead of canvas-height ::after */
+.sloth-stage-outer.is-runtime-split .sloth-stage-canvas::after {
+  display: none;
+}
+
+/* Center vertical 1px divider line matching Mockups 02-04 & unified split across all PRD subpages (used in Studio 1:1 canvas) */
 [data-page-layout="reader-catalog"] .sloth-stage-canvas::after,
 [data-page-layout="reader-analysis"] .sloth-stage-canvas::after {
   content: '';

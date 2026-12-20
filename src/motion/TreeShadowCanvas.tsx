@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { assetUrl } from '../assets/assetUrl';
-import { useStudioCanvasMode } from '../components/LayerRenderer';
+import { useStudioCanvasMode, useViewportFillMetrics } from '../components/LayerRenderer';
 import { useMotion } from './MotionContext';
 
 interface TreeShadowCanvasProps {
@@ -61,6 +61,7 @@ export const TreeShadowCanvas: React.FC<TreeShadowCanvasProps> = ({
 }) => {
   const { reducedMotion, speedScale, skinMode, bookTransition, reportTreeMetrics } = useMotion();
   const isInStudioCanvas = useStudioCanvasMode();
+  const { shelfExtraH, shelfPlankTopY, shelfPlankBottomY, shelfCenterOffsetLogical } = useViewportFillMetrics();
   const canopyRef = useRef<HTMLImageElement | null>(null);
   const isSwaying = active && !reducedMotion && !bookTransition.active && !isInStudioCanvas;
 
@@ -205,6 +206,12 @@ export const TreeShadowCanvas: React.FC<TreeShadowCanvasProps> = ({
     );
   }
 
+  const useArchitecturalSplitWall = !isInStudioCanvas && shelfExtraH > 0.5;
+  const upperWallBandH = Math.round(shelfPlankTopY + 16);
+  const upperWallImgH = Math.round(upperWallBandH / 0.814);
+  const canopyW = Math.round(580 + Math.min(260, shelfCenterOffsetLogical * 0.85));
+  const canopyH = Math.round(canopyW * (386 / 580));
+
   return (
     <div
       aria-hidden="true"
@@ -215,32 +222,109 @@ export const TreeShadowCanvas: React.FC<TreeShadowCanvasProps> = ({
         pointerEvents: 'none',
         overflow: 'hidden',
         isolation: 'isolate',
+        background: '#EED6C0',
       }}
     >
-      {/* 1:1 exact sunlit plaster wall + static window mullions + below-shelf apron */}
-      <img
-        src={assetUrl('assets/design/shelf-wall-exact.jpg')}
-        alt=""
-        draggable={false}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'fill',
-          display: 'block',
-          userSelect: 'none',
-        }}
-      />
+      {useArchitecturalSplitWall ? (
+        <>
+          {/* Tall-screen architectural upper sunlit wall (rows 0..81.4% of shelf-wall-exact.jpg, cleanly tucked behind wooden plank) */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: `${upperWallBandH}px`,
+              overflow: 'hidden',
+            }}
+          >
+            <img
+              src={assetUrl('assets/design/shelf-wall-exact.jpg')}
+              alt=""
+              draggable={false}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: `${upperWallImgH}px`,
+                objectFit: 'fill',
+                display: 'block',
+                userSelect: 'none',
+              }}
+            />
+          </div>
 
-      {/* Graceful multi-branch olive foliage shadow cluster (damped spring + aperiodic natural afternoon breeze) */}
+          {/* Tall-screen warm cream lower apron below the wooden shelf extending seamlessly to 100vh */}
+          <div
+            style={{
+              position: 'absolute',
+              top: `${shelfPlankBottomY - 6}px`,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              overflow: 'hidden',
+              background:
+                'linear-gradient(90deg, #F4D9C4 0%, #F9DFC6 25%, #F3D5BD 50%, #F1CDB3 75%, #ECC7AA 100%)',
+            }}
+          >
+            {/* Exact natural under-shelf soft contact shadow slice (rows 90%..100%) smoothly feathered into apron */}
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                height: '92px',
+                overflow: 'hidden',
+                WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 66%, transparent 100%)',
+                maskImage: 'linear-gradient(180deg, #000 0%, #000 66%, transparent 100%)',
+              }}
+            >
+              <img
+                src={assetUrl('assets/design/shelf-wall-exact.jpg')}
+                alt=""
+                draggable={false}
+                style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '920px',
+                  objectFit: 'fill',
+                  display: 'block',
+                  userSelect: 'none',
+                }}
+              />
+            </div>
+          </div>
+        </>
+      ) : (
+        /* 1:1 exact sunlit plaster wall + static window mullions + below-shelf apron on 16:9 / wide / Studio */
+        <img
+          src={assetUrl('assets/design/shelf-wall-exact.jpg')}
+          alt=""
+          draggable={false}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'fill',
+            display: 'block',
+            userSelect: 'none',
+          }}
+        />
+      )}
+
+      {/* Graceful multi-branch olive foliage shadow cluster (aspect-locked across all screen ratios) */}
       <div
         style={{
           position: 'absolute',
           left: 0,
           top: 0,
-          width: '40.2778%',
-          height: '47.5369%',
+          width: isInStudioCanvas ? '40.2778%' : `${canopyW}px`,
+          height: isInStudioCanvas ? '47.5369%' : `${canopyH}px`,
           overflow: 'hidden',
           pointerEvents: 'none',
         }}
