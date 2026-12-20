@@ -216,11 +216,17 @@ void main() {
   vec4 frontTex = texture2D(uTopTex, texUv);
 
   if (gl_FrontFacing) {
+    // Keep the flat uncurled page 100.0% color-identical to the resting DOM <img> (shade=1.0, spec=0.0 when N.z==1.0),
+    // and smoothly apply 3D directional shading + satin highlight ONLY across the curving cylinder!
+    float bend = 1.0 - clamp(N.z, 0.0, 1.0);
     float ndl = max(dot(N, lightDir), 0.0);
-    vec3 halfVec = normalize(lightDir + viewDir);
-    float spec = pow(max(dot(N, halfVec), 0.0), 18.0) * 0.09;
+    float relLight = clamp(0.76 + 0.26 * (ndl / max(0.2, lightDir.z)), 0.72, 1.06);
+    float shade = mix(1.0, relLight, smoothstep(0.0, 0.10, bend));
 
-    vec3 col = frontTex.rgb * (0.76 + 0.27 * ndl) + vec3(1.0, 0.98, 0.94) * spec;
+    vec3 halfVec = normalize(lightDir + viewDir);
+    float spec = pow(max(dot(N, halfVec), 0.0), 20.0) * 0.075 * smoothstep(0.03, 0.24, bend);
+
+    vec3 col = frontTex.rgb * shade + vec3(1.0, 0.99, 0.97) * spec;
 
     // Subtle physical self-occlusion inside the cylindrical curl valley (exact conicalBookReader detail!)
     if (uFoldActive > 0.5 && uRadius > 0.002) {
