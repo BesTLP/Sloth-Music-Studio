@@ -123,43 +123,26 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
       const dur = scaledMs(540);
       if (dur > 0) {
         const nextId = ++sessionSeqRef.current;
-        if (dir === 1) {
-          // Forward turn: peel previous page off to reveal new page underneath
-          setCurlSession({
-            id: nextId,
-            topImgSrc: outgoingSrc,
-            underImgSrc: imgSrc,
-            cornerYRatio: -1,
-            dragTarget: null,
-            flight: {
-              fromX: 0.995,
-              fromYRatio: -1,
-              toX: -1.0,
-              toYRatio: -1,
-              arcYRatio: 0.24,
-              durationMs: dur,
-              commitDelta: 0,
-            },
-          });
-        } else {
-          // Backward turn (WeChat Read style): unroll incoming previous page smoothly from left back over outgoing page!
-          setCurlSession({
-            id: nextId,
-            topImgSrc: imgSrc,
-            underImgSrc: outgoingSrc,
-            cornerYRatio: -1,
-            dragTarget: null,
-            flight: {
-              fromX: -0.96,
-              fromYRatio: -1,
-              toX: 1.0,
-              toYRatio: -1,
-              arcYRatio: 0.24,
-              durationMs: dur,
-              commitDelta: 0,
-            },
-          });
-        }
+        // Symmetric 3D cylindrical corner peel:
+        // - Next page (dir=1, mirror=false): peel bottom-right corner Right -> Left to reveal next page underneath
+        // - Previous page (dir=-1, mirror=true): peel bottom-left corner Left -> Right to reveal previous page underneath
+        setCurlSession({
+          id: nextId,
+          topImgSrc: outgoingSrc,
+          underImgSrc: imgSrc,
+          mirror: dir === -1,
+          cornerYRatio: -1,
+          dragTarget: null,
+          flight: {
+            fromX: 0.995,
+            fromYRatio: -1,
+            toX: -1.0,
+            toYRatio: -1,
+            arcYRatio: 0.24,
+            durationMs: dur,
+            commitDelta: 0,
+          },
+        });
       }
     }
     return undefined;
@@ -225,8 +208,8 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
 
     // Exact conicalBookReader corner snapping: top corner (+1), bottom corner (-1), or exact middle edge
     const cornerYRatio = local.yRatio > 0.28 ? 1 : local.yRatio < -0.28 ? -1 : local.yRatio;
-    const topImgSrc = dir === 1 ? imgSrc : prevImgSrc;
-    const underImgSrc = dir === 1 ? nextImgSrc : imgSrc;
+    const topImgSrc = imgSrc;
+    const underImgSrc = dir === 1 ? nextImgSrc : prevImgSrc;
     const nextId = ++sessionSeqRef.current;
 
     dragRef.current = {
@@ -235,7 +218,7 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
       cornerYRatio,
       startClientX: e.clientX,
       startClientY: e.clientY,
-      lastLocalX: dir === 1 ? 0.995 : -0.96,
+      lastLocalX: 0.995,
       velX: 0,
       moved: false,
       sessionId: nextId,
@@ -243,7 +226,7 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
       underImgSrc,
     };
     livePointerRef.current = {
-      x: dir === 1 ? 0.995 : -0.96,
+      x: 0.995,
       yRatio: cornerYRatio,
     };
 
@@ -260,20 +243,28 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
 
     const dx = e.clientX - d.startClientX;
     const dy = e.clientY - d.startClientY;
-    if (!d.moved && dx * dx + dy * dy > 36) {
+    const justStarted = !d.moved && dx * dx + dy * dy > 36;
+    if (justStarted) {
       d.moved = true;
     }
     if (!d.moved) return;
 
     const local = clientToPageLocal(e.clientX, e.clientY);
-    const targetX = clampVal(local.x, -1.0, 0.995);
-    d.velX = (targetX - d.lastLocalX) / 0.016;
-    d.lastLocalX = targetX;
+    const mirroredX = d.dir === 1 ? local.x : 1.0 - local.x;
+    const targetX = clampVal(mirroredX, -1.0, 0.995);
+    if (justStarted) {
+      d.velX = 0;
+      d.lastLocalX = targetX;
+    } else {
+      d.velX = (targetX - d.lastLocalX) / 0.016;
+      d.lastLocalX = targetX;
+    }
 
     setCurlSession({
       id: d.sessionId,
       topImgSrc: d.topImgSrc,
       underImgSrc: d.underImgSrc,
+      mirror: d.dir === -1,
       cornerYRatio: d.cornerYRatio,
       dragTarget: { x: targetX, yRatio: local.yRatio },
       flight: null,
@@ -297,24 +288,23 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
       return;
     }
 
-    // Clean quick click without drag -> launch full WeChat Read diagonal corner turn!
+    // Clean quick click without drag -> launch full symmetric WeChat Read diagonal corner peel!
     if (!d.moved) {
       if (cancelled) {
         setCurlSession(null);
         return;
       }
-      const fromX = d.dir === 1 ? 0.995 : -0.96;
-      const toX = d.dir === 1 ? -1.0 : 1.0;
       setCurlSession({
         id: d.sessionId,
         topImgSrc: d.topImgSrc,
         underImgSrc: d.underImgSrc,
+        mirror: d.dir === -1,
         cornerYRatio: d.cornerYRatio,
         dragTarget: null,
         flight: {
-          fromX,
+          fromX: 0.995,
           fromYRatio: d.cornerYRatio,
-          toX,
+          toX: -1.0,
           toYRatio: d.cornerYRatio,
           arcYRatio: d.cornerYRatio >= 0 ? -0.24 : 0.24,
           durationMs: durBase,
@@ -324,13 +314,13 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
       return;
     }
 
-    // Release after drag: commit if dragged >= 20% across sheet OR brisk flick, else spring back smoothly!
+    // Release after drag: commit if dragged >= 22% across sheet OR brisk flick, else spring back smoothly!
     const curPtr = livePointerRef.current;
-    const draggedFrac = d.dir === 1 ? clampVal(1 - curPtr.x, 0, 1) : clampVal(curPtr.x + 0.35, 0, 1);
-    const flickCommit = d.dir === 1 ? d.velX < -1.8 : d.velX > 1.8;
+    const draggedFrac = clampVal(1 - curPtr.x, 0, 1);
+    const flickCommit = d.velX < -1.8;
     const commit = !cancelled && (draggedFrac >= 0.22 || flickCommit);
 
-    const toX = d.dir === 1 ? (commit ? -1.0 : 1.0) : commit ? 1.0 : -1.0;
+    const toX = commit ? -1.0 : 1.0;
     const rem = Math.hypot(toX - curPtr.x, d.cornerYRatio - curPtr.yRatio);
     const flightDur = scaledMs(Math.round(180 + Math.sqrt(Math.max(0.05, rem)) * 270));
 
@@ -338,6 +328,7 @@ export const ScoreSheetStage: React.FC<ScoreSheetStageProps> = ({
       id: d.sessionId,
       topImgSrc: d.topImgSrc,
       underImgSrc: d.underImgSrc,
+      mirror: d.dir === -1,
       cornerYRatio: d.cornerYRatio,
       dragTarget: null,
       flight: {

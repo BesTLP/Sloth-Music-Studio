@@ -14,10 +14,13 @@ import type { WeChatFoldUniforms } from './wechatCurlMath';
 const COLS = 72;
 const ROWS = 96;
 
-// Bleed padding around the score sheet [0..1] x [-halfH..+halfH] so the 3D curled paper flap
-// floats naturally past the left & top/bottom margins without ever hard-clipping inside the canvas!
-export const SCORE_BLEED_LEFT = 0.72; // extra page-widths to the left of spine x=0
-export const SCORE_BLEED_RIGHT = 0.12;
+// Directional bleed padding around the score sheet [0..1] x [-halfH..+halfH] so the 3D curled flap
+// glides cleanly past whichever edge it exits without hard-clipping or invading the adjacent analysis column!
+export const SCORE_BLEED_EXIT_LEFT = 0.46;
+export const SCORE_BLEED_EXIT_RIGHT = 0.36;
+export const SCORE_BLEED_HINGE = 0.12;
+export const SCORE_BLEED_LEFT = SCORE_BLEED_EXIT_LEFT;
+export const SCORE_BLEED_RIGHT = SCORE_BLEED_HINGE;
 export const SCORE_BLEED_Y = 0.14; // extra fraction of page-height on top & bottom
 
 const UNDER_VS = `
@@ -28,6 +31,7 @@ uniform float uHalfH;
 uniform float uBleedL;
 uniform float uBleedR;
 uniform float uBleedY;
+uniform float uMirror;
 
 varying vec2 vUv;
 varying vec2 vPagePos;
@@ -36,7 +40,8 @@ void main() {
   vUv = aUv;
   float x = aUv.x;
   float y = (aUv.y - 0.5) * (2.0 * uHalfH);
-  vPagePos = vec2(x, y);
+  // Mirror fold-shadow sampling coordinates when curling Left -> Right (previous page)
+  vPagePos = vec2(mix(x, 1.0 - x, uMirror), y);
 
   float minX = -uBleedL;
   float maxX = 1.0 + uBleedR;
@@ -104,6 +109,7 @@ uniform float uHalfH;
 uniform float uBleedL;
 uniform float uBleedR;
 uniform float uBleedY;
+uniform float uMirror;
 uniform vec2 uFoldM;
 uniform vec2 uFoldN;
 uniform float uRadius;
@@ -112,16 +118,18 @@ uniform float uFoldActive;
 varying vec2 vUv;
 varying vec3 vNormal;
 varying float vCreaseU;
-varying float vWorldX;
+varying float vMirroredX;
 
 const float PI = 3.14159265359;
 const float HALF_PI = 1.57079633;
 
 void main() {
   vUv = aUv;
-  float x = aUv.x;
+  // Work in canonical [0..1] curl space (baseX=1 is the grabbed edge, baseX=0 is the opposite hinge).
+  // When uMirror=1 (previous page), left edge (aUv.x=0) maps to baseX=1 and curls smoothly Left -> Right!
+  float baseX = mix(aUv.x, 1.0 - aUv.x, uMirror);
   float y = (aUv.y - 0.5) * (2.0 * uHalfH);
-  vec2 basePos = vec2(x, y);
+  vec2 basePos = vec2(baseX, y);
 
   vec3 p;
   vec3 N;
@@ -155,15 +163,19 @@ void main() {
     }
   }
 
+  // Keep shading normal in canonical curl space so both Left -> Right and Right -> Left catch the same silky ridge light
   vNormal = N;
   vCreaseU = creaseU;
-  vWorldX = p.x;
+  vMirroredX = p.x;
+
+  // Un-mirror back into real world X (double reflection preserves exact CCW/CW gl_FrontFacing winding!)
+  float worldX = mix(p.x, 1.0 - p.x, uMirror);
 
   // Subtle natural perspective projection centered on the score sheet [0.5, 0]
   // while keeping z=0 100% pixel-exact with Pass 1 & the DOM score card!
   float camD = 5.4;
   float persp = camD / max(1.2, camD - p.z);
-  float projX = 0.5 + (p.x - 0.5) * persp;
+  float projX = 0.5 + (worldX - 0.5) * persp;
   float projY = p.y * persp;
 
   float minX = -uBleedL;
@@ -189,12 +201,12 @@ precision mediump float;
 varying vec2 vUv;
 varying vec3 vNormal;
 varying float vCreaseU;
-varying float vWorldX;
+varying float vMirroredX;
 
 uniform sampler2D uTopTex;
 uniform float uFoldActive;
 uniform float uRadius;
-uniform float uBleedL;
+uniform float uExitBleed;
 
 const float PI = 3.14159265;
 
@@ -203,10 +215,10 @@ float hashPaper(vec2 p) {
 }
 
 void main() {
-  // Softly fade the flipped back-flap right before it hits the left edge of the bleed margin
-  // so the turning page glides cleanly off-screen like WeChat Read with zero harsh box cutoff!
-  float leftEdgeFade = smoothstep(-uBleedL + 0.02, -uBleedL * 0.42, vWorldX);
-  if (leftEdgeFade <= 0.002) discard;
+  // Softly fade the flipped back-flap right before it hits the exit bleed margin
+  // so turning pages glide cleanly off-edge in BOTH directions with zero harsh box cutoff!
+  float edgeFade = smoothstep(-uExitBleed + 0.02, -uExitBleed * 0.34, vMirroredX);
+  if (edgeFade <= 0.002) discard;
 
   vec3 lightDir = normalize(vec3(-0.34, 0.32, 0.88));
   vec3 viewDir = vec3(0.0, 0.0, 1.0);
@@ -241,7 +253,7 @@ void main() {
       }
     }
 
-    gl_FragColor = vec4(col * leftEdgeFade, leftEdgeFade);
+    gl_FragColor = vec4(col * edgeFade, edgeFade);
   } else {
     // Authentic WeChat Read paper underside:
     // Warm archival cotton-rag cream with subtle 8.5% translucent reverse ink show-through + silky ridge highlight!
@@ -281,7 +293,7 @@ void main() {
       );
     col = mix(col, vec3(0.76, 0.70, 0.63), edgeBorder * 0.35);
 
-    gl_FragColor = vec4(col * leftEdgeFade, leftEdgeFade);
+    gl_FragColor = vec4(col * edgeFade, edgeFade);
   }
 }
 `;
@@ -389,6 +401,7 @@ export class WeChatScoreCurlRenderer {
     uBleedL: WebGLUniformLocation | null;
     uBleedR: WebGLUniformLocation | null;
     uBleedY: WebGLUniformLocation | null;
+    uMirror: WebGLUniformLocation | null;
     uUnderTex: WebGLUniformLocation | null;
     uFoldM: WebGLUniformLocation | null;
     uFoldN: WebGLUniformLocation | null;
@@ -402,6 +415,8 @@ export class WeChatScoreCurlRenderer {
     uBleedL: WebGLUniformLocation | null;
     uBleedR: WebGLUniformLocation | null;
     uBleedY: WebGLUniformLocation | null;
+    uMirror: WebGLUniformLocation | null;
+    uExitBleed: WebGLUniformLocation | null;
     uFoldM: WebGLUniformLocation | null;
     uFoldN: WebGLUniformLocation | null;
     uRadius: WebGLUniformLocation | null;
@@ -464,6 +479,7 @@ export class WeChatScoreCurlRenderer {
       uBleedL: gl.getUniformLocation(underProg, 'uBleedL'),
       uBleedR: gl.getUniformLocation(underProg, 'uBleedR'),
       uBleedY: gl.getUniformLocation(underProg, 'uBleedY'),
+      uMirror: gl.getUniformLocation(underProg, 'uMirror'),
       uUnderTex: gl.getUniformLocation(underProg, 'uUnderTex'),
       uFoldM: gl.getUniformLocation(underProg, 'uFoldM'),
       uFoldN: gl.getUniformLocation(underProg, 'uFoldN'),
@@ -477,6 +493,8 @@ export class WeChatScoreCurlRenderer {
       uBleedL: gl.getUniformLocation(topProg, 'uBleedL'),
       uBleedR: gl.getUniformLocation(topProg, 'uBleedR'),
       uBleedY: gl.getUniformLocation(topProg, 'uBleedY'),
+      uMirror: gl.getUniformLocation(topProg, 'uMirror'),
+      uExitBleed: gl.getUniformLocation(topProg, 'uExitBleed'),
       uFoldM: gl.getUniformLocation(topProg, 'uFoldM'),
       uFoldN: gl.getUniformLocation(topProg, 'uFoldN'),
       uRadius: gl.getUniformLocation(topProg, 'uRadius'),
@@ -546,9 +564,14 @@ export class WeChatScoreCurlRenderer {
     halfH: number,
     fold: WeChatFoldUniforms,
     foldActive: boolean,
+    mirror = false,
+    bleedL = SCORE_BLEED_EXIT_LEFT,
+    bleedR = SCORE_BLEED_HINGE,
   ): void {
     if (this.disposed) return;
     const gl = this.gl;
+    const mirrorFloat = mirror ? 1.0 : 0.0;
+    const exitBleed = mirror ? bleedR : bleedL;
 
     gl.viewport(0, 0, width, height);
     gl.clearColor(0, 0, 0, 0);
@@ -561,9 +584,10 @@ export class WeChatScoreCurlRenderer {
     gl.disable(gl.DEPTH_TEST);
     gl.useProgram(this.underProg);
     gl.uniform1f(this.underLocs.uHalfH, halfH);
-    gl.uniform1f(this.underLocs.uBleedL, SCORE_BLEED_LEFT);
-    gl.uniform1f(this.underLocs.uBleedR, SCORE_BLEED_RIGHT);
+    gl.uniform1f(this.underLocs.uBleedL, bleedL);
+    gl.uniform1f(this.underLocs.uBleedR, bleedR);
     gl.uniform1f(this.underLocs.uBleedY, SCORE_BLEED_Y);
+    gl.uniform1f(this.underLocs.uMirror, mirrorFloat);
     gl.uniform2f(this.underLocs.uFoldM, fold.mx, fold.my);
     gl.uniform2f(this.underLocs.uFoldN, fold.nx, fold.ny);
     gl.uniform1f(this.underLocs.uRadius, fold.radius);
@@ -578,14 +602,16 @@ export class WeChatScoreCurlRenderer {
     gl.vertexAttribPointer(this.underLocs.aUv, 2, gl.FLOAT, false, 0, 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    // PASS 2: High-res 72x96 WeChat Read 3D Cylindrical Curling Sheet
+    // PASS 2: High-res 72x96 WeChat Read 3D Cylindrical Curling Sheet (symmetric Right->Left & Left->Right!)
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
     gl.useProgram(this.topProg);
     gl.uniform1f(this.topLocs.uHalfH, halfH);
-    gl.uniform1f(this.topLocs.uBleedL, SCORE_BLEED_LEFT);
-    gl.uniform1f(this.topLocs.uBleedR, SCORE_BLEED_RIGHT);
+    gl.uniform1f(this.topLocs.uBleedL, bleedL);
+    gl.uniform1f(this.topLocs.uBleedR, bleedR);
     gl.uniform1f(this.topLocs.uBleedY, SCORE_BLEED_Y);
+    gl.uniform1f(this.topLocs.uMirror, mirrorFloat);
+    gl.uniform1f(this.topLocs.uExitBleed, exitBleed);
     gl.uniform2f(this.topLocs.uFoldM, fold.mx, fold.my);
     gl.uniform2f(this.topLocs.uFoldN, fold.nx, fold.ny);
     gl.uniform1f(this.topLocs.uRadius, fold.radius);

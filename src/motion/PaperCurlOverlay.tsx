@@ -6,8 +6,9 @@ import {
   evalWeChatFlight,
 } from './wechatCurlMath';
 import {
-  SCORE_BLEED_LEFT,
-  SCORE_BLEED_RIGHT,
+  SCORE_BLEED_EXIT_LEFT,
+  SCORE_BLEED_EXIT_RIGHT,
+  SCORE_BLEED_HINGE,
   SCORE_BLEED_Y,
   WeChatScoreCurlRenderer,
 } from './wechatScoreCurlWebGL';
@@ -24,13 +25,15 @@ export interface ScoreCurlFlight {
 
 export interface ScoreCurlSession {
   id: number;
-  /** The score page curling on top (outgoing page on forward turn; incoming previous page on backward turn). */
+  /** The score page curling away on top (current/outgoing page in both forward & backward turns). */
   topImgSrc: string;
-  /** The flat score page sitting underneath (incoming next page on forward turn; current page on backward turn). */
+  /** The flat score page revealed cleanly underneath (next page on forward turn; previous page on backward turn). */
   underImgSrc: string;
+  /** false = Right -> Left peel (Next Page); true = Left -> Right symmetric mirror peel (Previous Page). */
+  mirror: boolean;
   /** Snapped grab anchor Y in [-1, 1] (-1 = bottom corner, +1 = top corner, 0 = middle edge). */
   cornerYRatio: number;
-  /** Live pointer target while dragging; null while running an automated flight. */
+  /** Live pointer target in canonical curl space while dragging; null while running an automated flight. */
   dragTarget: { x: number; yRatio: number } | null;
   /** Active smooth curved WeChat Read completion or spring-back flight. */
   flight: ScoreCurlFlight | null;
@@ -122,13 +125,15 @@ export const PaperCurlOverlay: React.FC<PaperCurlOverlayProps> = ({
     webglFailedRef.current = false;
     rendererRef.current = renderer;
 
+    const bleedL = session.mirror ? SCORE_BLEED_HINGE : SCORE_BLEED_EXIT_LEFT;
+    const bleedR = session.mirror ? SCORE_BLEED_EXIT_RIGHT : SCORE_BLEED_HINGE;
     const parent = canvas.parentElement;
     const pageW = Math.max(180, parent?.clientWidth || 536);
     const pageH = Math.max(220, parent?.clientHeight || 612);
     const aspectH = pageH / pageW;
     const halfH = aspectH * 0.5;
 
-    const totalW = pageW * (1 + SCORE_BLEED_LEFT + SCORE_BLEED_RIGHT);
+    const totalW = pageW * (1 + bleedL + bleedR);
     const totalH = pageH * (1 + 2 * SCORE_BLEED_Y);
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const scaleCap = Math.min(1, 1600 / Math.max(1, totalW * dpr));
@@ -212,7 +217,7 @@ export const PaperCurlOverlay: React.FC<PaperCurlOverlayProps> = ({
 
         const fold = computeWeChatFoldUniforms(1, cornerY, pt.x, pt.y, halfH);
         const foldActive = fold.travel > 1e-4;
-        renderer.render(bufW, bufH, halfH, fold, foldActive);
+        renderer.render(bufW, bufH, halfH, fold, foldActive, cur.mirror, bleedL, bleedR);
         if (!reportedReady) {
           reportedReady = true;
           onReadyRef.current?.(true);
@@ -247,7 +252,7 @@ export const PaperCurlOverlay: React.FC<PaperCurlOverlayProps> = ({
         }
 
         const fold = computeWeChatFoldUniforms(1, cornerY, clampedNow.x, clampedNow.y, halfH);
-        renderer.render(bufW, bufH, halfH, fold, fold.travel > 1e-4);
+        renderer.render(bufW, bufH, halfH, fold, fold.travel > 1e-4, cur.mirror, bleedL, bleedR);
         if (!reportedReady) {
           reportedReady = true;
           onReadyRef.current?.(true);
@@ -270,9 +275,12 @@ export const PaperCurlOverlay: React.FC<PaperCurlOverlayProps> = ({
       renderer.dispose();
       rendererRef.current = null;
     };
-  }, [Boolean(session), session?.id, livePointerRef]);
+  }, [Boolean(session), session?.id, session?.mirror, livePointerRef]);
 
   if (!session) return null;
+
+  const bleedL = session.mirror ? SCORE_BLEED_HINGE : SCORE_BLEED_EXIT_LEFT;
+  const bleedR = session.mirror ? SCORE_BLEED_EXIT_RIGHT : SCORE_BLEED_HINGE;
 
   return (
     <canvas
@@ -283,9 +291,9 @@ export const PaperCurlOverlay: React.FC<PaperCurlOverlayProps> = ({
       style={{
         position: 'absolute',
         display: 'block',
-        left: `${-SCORE_BLEED_LEFT * 100}%`,
+        left: `${-bleedL * 100}%`,
         top: `${-SCORE_BLEED_Y * 100}%`,
-        width: `${(1 + SCORE_BLEED_LEFT + SCORE_BLEED_RIGHT) * 100}%`,
+        width: `${(1 + bleedL + bleedR) * 100}%`,
         height: `${(1 + 2 * SCORE_BLEED_Y) * 100}%`,
         pointerEvents: 'none',
         zIndex: 8,
