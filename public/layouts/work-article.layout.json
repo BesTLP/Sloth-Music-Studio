@@ -1,0 +1,56 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "work-article",
+  "title": { "zh": "完整作品分析与购买页", "en": "Full Work Analysis & Purchase" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #FBF2EE 0%, #FBF2EE 66%, #EBE4E0 66%, #EBE4E0 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "wa_back_btn",
+      "name": "返回读谱页",
+      "kind": "button",
+      "slot": "article.backBtn",
+      "visible": true,
+      "frame": { "x": 48, "y": 22, "w": 160, "h": 30, "zIndex": 22, "mobileOrder": 1 },
+      "style": { "fontSize": 15, "color": "#262320", "backgroundColor": "transparent" },
+      "content": { "zh": "← 返回读谱页", "en": "← Back to Reader" }
+    },
+    {
+      "id": "wa_header",
+      "name": "作品标题与版本信息头",
+      "kind": "widget",
+      "slot": "article.header",
+      "visible": true,
+      "frame": { "x": 48, "y": 60, "w": 864, "h": 112, "zIndex": 18, "mobileOrder": 2 },
+      "style": { "color": "#161412" }
+    },
+    {
+      "id": "wa_content_body",
+      "name": "完整文章试读、曲式表与局部谱例区",
+      "kind": "widget",
+      "slot": "article.contentBody",
+      "visible": true,
+      "frame": { "x": 48, "y": 184, "w": 864, "h": 532, "zIndex": 16, "mobileOrder": 3 },
+      "style": { "fontSize": 17, "lineHeight": 1.75, "color": "#22262E" }
+    },
+    {
+      "id": "wa_purchase_sidebar",
+      "name": "右侧文件清单、购买与关联课件面板",
+      "kind": "widget",
+      "slot": "article.purchaseSidebar",
+      "visible": true,
+      "frame": { "x": 988, "y": 54, "w": 404, "h": 662, "zIndex": 20, "mobileOrder": 4 },
+      "style": {
+        "backgroundColor": "#FBF2EE",
+        "border": "1px solid #DDD3CC",
+        "borderRadius": 6,
+        "padding": "22px"
+      }
+    }
+  ]
+}

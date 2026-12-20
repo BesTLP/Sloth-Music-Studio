@@ -1,0 +1,78 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "reader-catalog",
+  "title": { "zh": "读谱页 · 曲目目录", "en": "Score Reader · Works Catalog" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #EBE4E0 0%, #EBE4E0 50%, #FBF2EE 50%, #FBF2EE 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "rc_back_shelf",
+      "name": "返回书架按钮",
+      "kind": "button",
+      "slot": "reader.backToShelfBtn",
+      "visible": true,
+      "frame": { "x": 45, "y": 24, "w": 128, "h": 30, "zIndex": 22, "mobileOrder": 1 },
+      "style": {
+        "fontSize": 15,
+        "color": "#262320",
+        "backgroundColor": "transparent",
+        "hoverColor": "#1E3A6D"
+      },
+      "content": { "zh": "← 返回书架", "en": "← Back to Shelf" }
+    },
+    {
+      "id": "rc_score_stage",
+      "name": "左栏 A4 手写标注谱舞台",
+      "kind": "widget",
+      "slot": "reader.scoreStage",
+      "visible": true,
+      "frame": { "x": 178, "y": 57, "w": 397, "h": 609, "zIndex": 16, "mobileOrder": 2 },
+      "style": {
+        "backgroundColor": "#FCF9F4",
+        "borderRadius": 4,
+        "boxShadow": "0 14px 34px rgba(42, 32, 24, 0.14)"
+      }
+    },
+    {
+      "id": "rc_zoom_controls",
+      "name": "谱页缩放与全屏控件",
+      "kind": "widget",
+      "slot": "reader.zoomControls",
+      "visible": true,
+      "frame": { "x": 274, "y": 684, "w": 96, "h": 30, "zIndex": 22, "mobileOrder": 3 },
+      "style": { "fontSize": 14, "color": "#2D2722" }
+    },
+    {
+      "id": "rc_page_controls",
+      "name": "谱页翻页控件",
+      "kind": "widget",
+      "slot": "reader.pageControls",
+      "visible": true,
+      "frame": { "x": 376, "y": 684, "w": 124, "h": 30, "zIndex": 22, "mobileOrder": 4 },
+      "style": { "fontSize": 14, "color": "#2D2722" }
+    },
+    {
+      "id": "rc_composer_header",
+      "name": "右栏作曲家头像与生卒信息",
+      "kind": "widget",
+      "slot": "reader.composerHeader",
+      "visible": true,
+      "frame": { "x": 774, "y": 50, "w": 616, "h": 110, "zIndex": 18, "mobileOrder": 5 },
+      "style": { "color": "#181614" }
+    },
+    {
+      "id": "rc_genre_catalog",
+      "name": "右栏体裁手风琴曲目目录",
+      "kind": "widget",
+      "slot": "reader.genreCatalog",
+      "visible": true,
+      "frame": { "x": 768, "y": 180, "w": 626, "h": 544, "zIndex": 18, "mobileOrder": 6 },
+      "style": { "fontSize": 16, "color": "#22262E" }
+    }
+  ]
+}

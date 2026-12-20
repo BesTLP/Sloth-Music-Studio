@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sloth-yang.github.io/Sloth-Music-Studio/layouts/layout.schema.json",
+  "title": "Sloth Music Page Layout Document (Dev 1 Contract)",
+  "description": "Declarative multi-layer page layout edited visually in #/studio or directly by AI coding agents (Codex / Claude Code / Antigravity). Never remove required `slot` properties; Dev 2 binds all interactions and motions strictly to `slot`.",
+  "type": "object",
+  "required": ["schemaVersion", "pageId", "title", "canvas", "layers"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "pageId": {
+      "type": "string",
+      "enum": [
+        "chrome-header",
+        "shelf",
+        "reader-catalog",
+        "reader-analysis",
+        "work-article",
+        "ppt",
+        "terms",
+        "stories",
+        "about",
+        "purchases"
+      ]
+    },
+    "title": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "background"],
+      "properties": {
+        "width": { "const": 1440 },
+        "height": { "type": "number", "minimum": 64 },
+        "background": { "type": "string" }
+      }
+    },
+    "updatedAt": { "type": "string" },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "visible", "frame", "style"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["widget", "button", "text", "image", "shape"] },
+          "slot": { "type": "string" },
+          "locked": { "type": "boolean" },
+          "visible": { "type": "boolean" },
+          "frame": {
+            "type": "object",
+            "required": ["x", "y", "w", "h", "zIndex"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "w": { "type": "number", "minimum": 12 },
+              "h": { "type": "number", "minimum": 12 },
+              "zIndex": { "type": "number" },
+              "mobileOrder": { "type": "number" },
+              "mobileHidden": { "type": "boolean" }
+            }
+          },
+          "style": {
+            "type": "object",
+            "properties": {
+              "fontFamily": { "type": "string" },
+              "fontSize": { "type": "number" },
+              "fontWeight": { "type": ["number", "string"] },
+              "fontStyle": { "enum": ["normal", "italic"] },
+              "letterSpacing": { "type": "string" },
+              "lineHeight": { "type": "number" },
+              "textAlign": { "enum": ["left", "center", "right"] },
+              "color": { "type": "string" },
+              "backgroundColor": { "type": "string" },
+              "border": { "type": "string" },
+              "borderRadius": { "type": "number" },
+              "boxShadow": { "type": "string" },
+              "padding": { "type": "string" },
+              "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+              "hoverColor": { "type": "string" },
+              "hoverBg": { "type": "string" },
+              "customCss": { "type": "string" }
+            }
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "zh": { "type": "string" },
+              "en": { "type": "string" },
+              "src": { "type": "string" },
+              "alt": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

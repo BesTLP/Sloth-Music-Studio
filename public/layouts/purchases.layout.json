@@ -1,0 +1,50 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "purchases",
+  "title": { "zh": "已购资料与订单找回", "en": "Purchases & Order Recovery" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #EBE4E0 0%, #EBE4E0 36%, #FBF2EE 36%, #FBF2EE 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "pur_header",
+      "name": "已购资料标题",
+      "kind": "text",
+      "slot": "purchases.header",
+      "visible": true,
+      "frame": { "x": 48, "y": 22, "w": 440, "h": 40, "zIndex": 18, "mobileOrder": 1 },
+      "style": { "fontSize": 24, "fontWeight": 500, "color": "#161412" },
+      "content": { "zh": "已购资料与订单找回", "en": "Purchases & Order Recovery" }
+    },
+    {
+      "id": "pur_lookup",
+      "name": "邮箱验证找回与视角切换面板",
+      "kind": "widget",
+      "slot": "purchases.lookupBox",
+      "visible": true,
+      "frame": { "x": 48, "y": 78, "w": 436, "h": 636, "zIndex": 18, "mobileOrder": 2 },
+      "style": {
+        "backgroundColor": "#FBF2EE",
+        "border": "1px solid #DDD3CC",
+        "borderRadius": 6,
+        "padding": "22px"
+      }
+    },
+    {
+      "id": "pur_orders",
+      "name": "订单状态、已购文件与下载列表",
+      "kind": "widget",
+      "slot": "purchases.ordersList",
+      "visible": true,
+      "frame": { "x": 556, "y": 38, "w": 836, "h": 676, "zIndex": 18, "mobileOrder": 3 },
+      "style": {
+        "backgroundColor": "transparent",
+        "padding": "8px 12px"
+      }
+    }
+  ]
+}

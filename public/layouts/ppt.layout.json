@@ -1,0 +1,65 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "ppt",
+  "title": { "zh": "音乐历史PPT 课件库", "en": "Music History PPT Library" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #FBF2EE 0%, #FBF2EE 40%, #EBE4E0 40%, #EBE4E0 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "ppt_header",
+      "name": "课件页眉标题",
+      "kind": "text",
+      "slot": "ppt.header",
+      "visible": true,
+      "frame": { "x": 48, "y": 20, "w": 520, "h": 40, "zIndex": 18, "mobileOrder": 1 },
+      "style": { "fontSize": 26, "fontWeight": 500, "color": "#161412" },
+      "content": { "zh": "音乐历史与教学课件 PPT", "en": "Music History & Teaching PPT" }
+    },
+    {
+      "id": "ppt_filters",
+      "name": "类型 / 分类 / 程度 / 语言筛选栏",
+      "kind": "widget",
+      "slot": "ppt.filters",
+      "visible": true,
+      "frame": { "x": 48, "y": 68, "w": 1344, "h": 44, "zIndex": 22, "mobileOrder": 2 },
+      "style": {}
+    },
+    {
+      "id": "ppt_index_list",
+      "name": "左侧课程索引与章节列表（40%）",
+      "kind": "widget",
+      "slot": "ppt.indexList",
+      "visible": true,
+      "frame": { "x": 48, "y": 124, "w": 504, "h": 592, "zIndex": 18, "mobileOrder": 3 },
+      "style": {}
+    },
+    {
+      "id": "ppt_slide_stack",
+      "name": "右侧横版纸叠幻灯片与样页缩略图（60%）",
+      "kind": "widget",
+      "slot": "ppt.slideStack",
+      "visible": true,
+      "frame": { "x": 608, "y": 124, "w": 784, "h": 420, "zIndex": 18, "mobileOrder": 4 },
+      "style": {}
+    },
+    {
+      "id": "ppt_meta_purchase",
+      "name": "课件参数、课堂授权与购买面板",
+      "kind": "widget",
+      "slot": "ppt.metaPurchase",
+      "visible": true,
+      "frame": { "x": 608, "y": 558, "w": 784, "h": 158, "zIndex": 20, "mobileOrder": 5 },
+      "style": {
+        "backgroundColor": "#FBF2EE",
+        "border": "1px solid #DDD3CC",
+        "borderRadius": 6,
+        "padding": "16px 20px"
+      }
+    }
+  ]
+}

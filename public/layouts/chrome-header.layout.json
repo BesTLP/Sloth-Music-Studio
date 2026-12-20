@@ -1,0 +1,142 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "chrome-header",
+  "title": { "zh": "全局导航页眉", "en": "Global Navigation Header" },
+  "canvas": {
+    "width": 1440,
+    "height": 68,
+    "background": "transparent"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "hdr_brand",
+      "name": "品牌标识 sloth music",
+      "kind": "button",
+      "slot": "nav.brand",
+      "visible": true,
+      "frame": { "x": 38, "y": 11, "w": 200, "h": 42, "zIndex": 20, "mobileOrder": 1 },
+      "style": {
+        "fontFamily": "Georgia, 'Cormorant Garamond', serif",
+        "fontSize": 30,
+        "fontWeight": 500,
+        "color": "#141210",
+        "backgroundColor": "transparent",
+        "textAlign": "left",
+        "letterSpacing": "-0.02em"
+      },
+      "content": { "zh": "sloth music", "en": "sloth music" }
+    },
+    {
+      "id": "hdr_nav_score",
+      "name": "导航 · 谱例分析",
+      "kind": "button",
+      "slot": "nav.scoreAnalysis",
+      "visible": true,
+      "frame": { "x": 496, "y": 16, "w": 124, "h": 34, "zIndex": 20, "mobileOrder": 2 },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 500,
+        "color": "#1A1816",
+        "backgroundColor": "transparent",
+        "textAlign": "center"
+      },
+      "content": { "zh": "谱例分析", "en": "Score Analysis" }
+    },
+    {
+      "id": "hdr_nav_ppt",
+      "name": "导航 · 音乐历史PPT",
+      "kind": "button",
+      "slot": "nav.ppt",
+      "visible": true,
+      "frame": { "x": 626, "y": 16, "w": 152, "h": 34, "zIndex": 20, "mobileOrder": 3 },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 400,
+        "color": "#262320",
+        "backgroundColor": "transparent",
+        "textAlign": "center"
+      },
+      "content": { "zh": "音乐历史PPT", "en": "Music History PPT" }
+    },
+    {
+      "id": "hdr_nav_terms",
+      "name": "导航 · 音乐术语",
+      "kind": "button",
+      "slot": "nav.terms",
+      "visible": true,
+      "frame": { "x": 780, "y": 16, "w": 96, "h": 34, "zIndex": 20, "mobileOrder": 4 },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 400,
+        "color": "#262320",
+        "backgroundColor": "transparent",
+        "textAlign": "center"
+      },
+      "content": { "zh": "音乐术语", "en": "Terms" }
+    },
+    {
+      "id": "hdr_nav_stories",
+      "name": "导航 · 音乐小故事",
+      "kind": "button",
+      "slot": "nav.stories",
+      "visible": true,
+      "frame": { "x": 882, "y": 16, "w": 112, "h": 34, "zIndex": 20, "mobileOrder": 5 },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 400,
+        "color": "#262320",
+        "backgroundColor": "transparent",
+        "textAlign": "center"
+      },
+      "content": { "zh": "音乐小故事", "en": "Stories" }
+    },
+    {
+      "id": "hdr_purchases",
+      "name": "已购资料快捷入口（可选）",
+      "kind": "button",
+      "slot": "nav.purchasesBtn",
+      "visible": false,
+      "frame": { "x": 1228, "y": 16, "w": 46, "h": 34, "zIndex": 22, "mobileOrder": 6 },
+      "style": {
+        "fontSize": 14,
+        "color": "#262320",
+        "backgroundColor": "transparent",
+        "borderRadius": 6
+      },
+      "content": { "zh": "已购", "en": "Orders" }
+    },
+    {
+      "id": "hdr_search",
+      "name": "全局搜索按钮",
+      "kind": "button",
+      "slot": "nav.searchBtn",
+      "visible": true,
+      "frame": { "x": 1286, "y": 15, "w": 36, "h": 34, "zIndex": 22, "mobileOrder": 7 },
+      "style": {
+        "fontSize": 18,
+        "color": "#181614",
+        "backgroundColor": "transparent",
+        "borderRadius": 6
+      },
+      "content": { "zh": "搜索", "en": "Search" }
+    },
+    {
+      "id": "hdr_lang",
+      "name": "中 / EN 切换",
+      "kind": "button",
+      "slot": "nav.langToggle",
+      "visible": true,
+      "frame": { "x": 1336, "y": 16, "w": 72, "h": 34, "zIndex": 22, "mobileOrder": 8 },
+      "style": {
+        "fontSize": 15,
+        "fontWeight": 500,
+        "color": "#181614",
+        "backgroundColor": "transparent",
+        "letterSpacing": "0.02em"
+      },
+      "content": { "zh": "中 / EN", "en": "中 / EN" }
+    }
+  ]
+}

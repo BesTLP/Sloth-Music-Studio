@@ -1,0 +1,50 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "about",
+  "title": { "zh": "关于与辅导咨询", "en": "About & Tutoring" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #FBF2EE 0%, #FBF2EE 56%, #EBE4E0 56%, #EBE4E0 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "about_header",
+      "name": "关于页标题",
+      "kind": "text",
+      "slot": "about.header",
+      "visible": true,
+      "frame": { "x": 48, "y": 22, "w": 520, "h": 42, "zIndex": 18, "mobileOrder": 1 },
+      "style": { "fontSize": 26, "fontWeight": 500, "color": "#161412" },
+      "content": { "zh": "关于 sloth music 与教学咨询", "en": "About sloth music & Tutoring" }
+    },
+    {
+      "id": "about_bio",
+      "name": "作者简介、谱本来源与勘误栏",
+      "kind": "widget",
+      "slot": "about.bioColumn",
+      "visible": true,
+      "frame": { "x": 48, "y": 78, "w": 720, "h": 636, "zIndex": 18, "mobileOrder": 2 },
+      "style": {
+        "backgroundColor": "transparent",
+        "padding": "8px 14px 8px 0"
+      }
+    },
+    {
+      "id": "about_consult",
+      "name": "辅导咨询表单卡片",
+      "kind": "widget",
+      "slot": "about.consultCard",
+      "visible": true,
+      "frame": { "x": 850, "y": 46, "w": 542, "h": 668, "zIndex": 18, "mobileOrder": 3 },
+      "style": {
+        "backgroundColor": "#FBF2EE",
+        "border": "1px solid #DDD3CC",
+        "borderRadius": 6,
+        "padding": "24px 28px"
+      }
+    }
+  ]
+}

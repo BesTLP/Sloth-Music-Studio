@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>sloth music · Redirecting…</title>
+    <script>
+      (function () {
+        var repoBase = '/Sloth-Music-Studio/';
+        var path = window.location.pathname;
+        var hash = window.location.hash || '#/shelf';
+        var search = window.location.search || '';
+        if (path.indexOf(repoBase) === 0) {
+          window.location.replace(repoBase + search + hash);
+        } else {
+          window.location.replace('/' + search + hash);
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

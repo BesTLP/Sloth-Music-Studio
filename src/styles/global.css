@@ -1,0 +1,1461 @@
+:root {
+  --sloth-paper-warm: #FBF2EE;
+  --sloth-paper-muted: #EBE4E0;
+  --sloth-shelf-wall-start: #F9C99B;
+  --sloth-shelf-wall-end: #D4AB8A;
+  --sloth-ink-blue: #1E3A6D;
+  --sloth-ink-accent: #0734C0;
+  --sloth-selection-bg: #E4EBF9;
+  --sloth-brick-red: #89271B;
+  --sloth-body-text: #22262E;
+  --sloth-muted-text: #665E58;
+  --sloth-hairline: #DDD3CC;
+  --sloth-gold-accent: #D7AE66;
+  --sloth-font-zh: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --sloth-font-en: Georgia, 'Cormorant Garamond', 'Times New Roman', serif;
+  --sloth-body-size: 17px;
+  --sloth-nav-size: 16px;
+  --sloth-genre-size: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--sloth-paper-warm);
+  color: var(--sloth-body-text);
+  font-family: var(--sloth-font-en), var(--sloth-font-zh);
+  font-size: var(--sloth-body-size);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.sloth-app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sloth-page-shell {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Navigation Header === */
+.sloth-nav-link {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  font-family: inherit;
+  position: relative;
+  color: inherit;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.sloth-nav-link:hover {
+  color: var(--sloth-ink-blue);
+}
+
+.sloth-nav-link.is-active span {
+  border-bottom: 1.8px solid #161412;
+  padding-bottom: 4px;
+}
+
+/* Invisible-until-hover timeline hit target so 1600--1650--1685--1750 matches Mockup 01 cleanly */
+.sloth-timeline-pin {
+  position: absolute;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 140ms ease;
+}
+
+.sloth-timeline-pin:hover {
+  background: rgba(30, 58, 109, 0.36);
+}
+
+/* Subtle bottom-hover access pill so A4 score sheet stays 100% pure like Mockups 02-04 */
+.sloth-score-access-hover {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 5;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 38, 46, 0.72);
+  color: #FEFAF7;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+
+[data-slot="reader.scoreStage"]:hover .sloth-score-access-hover {
+  opacity: 1;
+}
+
+/* Center vertical 1px divider line matching Mockups 02-04 & unified split across all PRD subpages */
+[data-page-layout="reader-catalog"] .sloth-stage-canvas::after,
+[data-page-layout="reader-analysis"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 720px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-page-layout="ppt"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 576px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-page-layout="terms"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 490px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-page-layout="stories"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 461px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-page-layout="work-article"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 950px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-page-layout="about"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 806px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-page-layout="purchases"] .sloth-stage-canvas::after {
+  content: '';
+  position: absolute;
+  left: 518px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD3CC;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Refined thin editorial scrollbar matching Mockups 02 & 04 */
+.sloth-thin-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sloth-thin-scroll::-webkit-scrollbar-track {
+  background: rgba(212, 200, 190, 0.28);
+  border-radius: 99px;
+}
+.sloth-thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 142, 132, 0.58);
+  border-radius: 99px;
+}
+
+.sloth-icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  color: inherit;
+  padding: 0 4px;
+}
+
+.sloth-icon-btn:hover {
+  color: var(--sloth-ink-blue);
+}
+
+.sloth-underline-action {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.sloth-underline-action span {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid #2A2520;
+}
+
+.sloth-underline-action:hover,
+.sloth-underline-action:hover span {
+  color: var(--sloth-ink-blue) !important;
+  border-bottom-color: var(--sloth-ink-blue) !important;
+}
+
+/* === Wooden Shelf Plank matching 01_作曲家书架.png === */
+.sloth-wood-plank {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #8E5A2E 0%,
+    #6B3E1B 24%,
+    #4F2B11 58%,
+    #3B1F0B 82%,
+    #5A3316 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 224, 178, 0.28),
+    0 12px 24px rgba(52, 28, 12, 0.36);
+  position: relative;
+}
+
+.sloth-wood-plank::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 220, 170, 0.04) 0px,
+    rgba(0, 0, 0, 0.08) 42px,
+    rgba(255, 220, 170, 0.03) 86px
+  );
+}
+
+/* === Dropdowns === */
+.sloth-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  background: #FEFAF7;
+  border: 1px solid #D9CEC2;
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(32, 24, 18, 0.16);
+  z-index: 80;
+  padding: 6px;
+}
+
+.sloth-dropdown-heading {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #8B261D;
+  padding: 6px 10px;
+  border-bottom: 1px solid #ECE3DA;
+  margin-bottom: 4px;
+}
+
+.sloth-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1E1D1B;
+  white-space: nowrap;
+}
+
+.sloth-period-option-zh {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.sloth-period-option-en {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: right;
+  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #6B645E;
+}
+
+.sloth-dropdown-divider {
+  height: 1px;
+  background: #EAE0D6;
+  margin: 4px 8px;
+}
+
+.sloth-dropdown-item:hover,
+.sloth-dropdown-item.is-selected {
+  background: var(--sloth-selection-bg);
+}
+
+/* === Reader Controls & Analysis Typography === */
+.sloth-mini-ctrl {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+  color: #2A2520;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.sloth-mini-ctrl:hover:not(:disabled) {
+  background: rgba(38, 62, 116, 0.1);
+  color: var(--sloth-ink-blue);
+}
+
+.sloth-mini-ctrl:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.sloth-row-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  color: #2A2724;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.sloth-row-arrow-btn:hover,
+.sloth-row-arrow-btn:focus-visible {
+  background: rgba(38, 62, 116, 0.12);
+  color: var(--sloth-ink-blue);
+  transform: translateX(3px);
+  outline: 2px solid var(--sloth-ink-accent);
+}
+
+.sloth-analysis-h3 {
+  margin: 18px 0 8px;
+  font-family: var(--sloth-font-en), var(--sloth-font-zh);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--sloth-brick-red);
+  line-height: 1.35;
+}
+
+.sloth-analysis-h3 em {
+  font-family: Georgia, 'Cormorant Garamond', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.sloth-form-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+.sloth-form-table th,
+.sloth-form-table td {
+  border: 1px solid #DFD6CE;
+  padding: 5px 10px;
+  text-align: left;
+}
+
+.sloth-form-table th {
+  background: #F5EFE8;
+  color: #242E40;
+  font-weight: 600;
+}
+
+/* Art Song Dual-Column Aligned Lyrics (PRD Sec 13 & Design Doc Sec 08) */
+.sloth-lyrics-stanza {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sloth-lyric-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.sloth-lyric-orig {
+  font-family: var(--sloth-font-en);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #1A1816;
+}
+
+.sloth-lyric-trans {
+  font-family: var(--sloth-font-zh);
+  font-size: 18px;
+  line-height: 1.55;
+  color: #242E40;
+}
+
+@media (max-width: 760px) {
+  .sloth-lyric-pair {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #EAE1D8;
+  }
+}
+
+.sloth-lang-badge {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #F3ECE4;
+  color: #6B645E;
+  vertical-align: middle;
+}
+
+.sloth-term-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #D8CBC0;
+  background: #FAF3EC;
+  color: var(--sloth-ink-blue);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sloth-term-pill:hover {
+  background: var(--sloth-selection-bg);
+}
+
+.sloth-quote-block {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--sloth-ink-blue);
+  background: #F9F4EE;
+  font-style: italic;
+}
+
+.sloth-score-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  background: #FCF9F4;
+}
+
+/* === Shared Controls & Modals === */
+.sloth-primary-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #1E335E;
+  background: #263E74;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sloth-primary-btn:hover {
+  background: #1C2F5A;
+}
+
+.sloth-subtle-btn {
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid #D5C9BC;
+  background: #FFFFFF;
+  color: #2A2520;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sloth-subtle-btn:hover {
+  background: #F5EFE8;
+}
+
+.sloth-chip-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #D5C9BC;
+  background: #FFFFFF;
+  color: #2A2520;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sloth-chip-btn.is-active {
+  background: #263E74;
+  border-color: #263E74;
+  color: #FFFFFF;
+}
+
+.sloth-chapter-btn {
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  color: #263E74;
+  padding: 2px 0;
+}
+
+.sloth-chapter-btn:hover {
+  text-decoration: underline;
+}
+
+.sloth-input,
+.sloth-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #D5C9BC;
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1E1D1B;
+}
+
+.sloth-select {
+  width: auto;
+  min-width: 140px;
+}
+
+.sloth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #5A524B;
+}
+
+.sloth-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sloth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 12, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9500;
+  padding: 20px;
+}
+
+.sloth-search-modal,
+.sloth-checkout-modal {
+  width: min(640px, 94vw);
+  background: #FEFAF7;
+  border-radius: 10px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.sloth-search-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8B261D;
+  margin-bottom: 6px;
+}
+
+.sloth-search-hit {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border: none;
+  border-bottom: 1px solid #EFE6DD;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.sloth-search-hit:hover {
+  background: var(--sloth-selection-bg);
+}
+
+.sloth-checkout-box {
+  padding: 12px 14px;
+  background: #FAF3EC;
+  border: 1px solid #E3D7CC;
+  border-radius: 6px;
+}
+
+.sloth-unlocked-panel {
+  padding: 16px 18px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 8px;
+}
+
+.sloth-paywall-notice {
+  padding: 16px 18px;
+  background: #FAF3EC;
+  border: 1px dashed #C9A98D;
+  border-radius: 8px;
+}
+
+.sloth-inline-feedback {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E3A8A;
+  font-size: 13px;
+}
+
+.sloth-toast-banner {
+  position: fixed;
+  bottom: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1C273A;
+  color: #FEFAF7;
+  padding: 10px 18px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  z-index: 9000;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* === Unobtrusive Floating Editorial Utility Dock (zero layout footprint on 1440x812 canvas) === */
+.sloth-floating-dock-wrap {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 8500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sloth-floating-dock-trigger {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 102, 88, 0.28);
+  background: rgba(251, 242, 238, 0.72);
+  color: #5A5048;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.42;
+  backdrop-filter: blur(4px);
+  transition: opacity 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.sloth-floating-dock-trigger:hover {
+  opacity: 1;
+  background: #FBF2EE;
+  transform: scale(1.06);
+}
+
+.sloth-floating-dock-panel {
+  background: rgba(251, 242, 238, 0.97);
+  border: 1px solid #D8CBC0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 40px rgba(32, 24, 18, 0.22);
+  backdrop-filter: blur(8px);
+  max-width: min(560px, 92vw);
+}
+
+.sloth-role-switcher {
+  display: inline-flex;
+  border: 1px solid #D5C9BC;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.sloth-role-switcher button {
+  border: none;
+  background: transparent;
+  padding: 4px 9px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #4D453E;
+}
+
+.sloth-role-switcher button.is-active {
+  background: #263E74;
+  color: #FFFFFF;
+}
+
+.sloth-workspace-pill {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sloth-workspace-pill.is-dev1 {
+  background: #FFF7ED;
+  border-color: #FDBA74;
+  color: #9A3412;
+}
+
+.sloth-workspace-pill.is-dev2 {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1E3A8A;
+}
+
+/* === Mobile Catalog Drawer Button === */
+.sloth-mobile-catalog-trigger {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .sloth-mobile-catalog-trigger {
+    display: inline-flex;
+    position: fixed;
+    right: 16px;
+    bottom: 68px;
+    z-index: 70;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid #263E74;
+    background: #263E74;
+    color: #FFFFFF;
+    font-size: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+  }
+}
+
+/* === Wireframe Mode Badges (Dev 2 Motion Lab) === */
+.sloth-wireframe-badge {
+  position: absolute;
+  top: -10px;
+  left: 4px;
+  z-index: 40;
+  display: inline-flex;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.sloth-wireframe-motion {
+  color: #38BDF8;
+  font-weight: 700;
+}
+
+/* === Admin CMS === */
+.sloth-admin-shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 28px 24px 60px;
+}
+
+.sloth-admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sloth-admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sloth-admin-tabs button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #D5C9BC;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.sloth-admin-tabs button.is-active {
+  background: #263E74;
+  border-color: #263E74;
+  color: #FFFFFF;
+}
+
+.sloth-admin-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .sloth-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sloth-admin-card {
+  background: #FFFFFF;
+  border: 1px solid #E3D7CC;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.sloth-radio-card {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid #D5C9BC;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #FEFAF7;
+}
+
+/* === Dev 1 Studio & Dev 2 Motion Lab === */
+.sloth-studio-root,
+.sloth-motionlab-root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #F4EFEA;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+.sloth-studio-topbar {
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #DDD3C8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sloth-health-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sloth-studio-status {
+  padding: 8px 16px;
+  background: #EFF6FF;
+  border-bottom: 1px solid #BFDBFE;
+  color: #1E3A8A;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.sloth-studio-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px 1fr 290px;
+}
+
+.sloth-studio-left,
+.sloth-studio-right {
+  background: #FAF7F4;
+  border-right: 1px solid #DDD3C8;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sloth-studio-right {
+  border-right: none;
+  border-left: 1px solid #DDD3C8;
+}
+
+.sloth-studio-canvas-area {
+  overflow: auto;
+  padding: 20px;
+  background: #D9D0C6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sloth-studio-hitbox {
+  background: transparent;
+  user-select: none;
+  transition: outline-color 110ms ease, background-color 110ms ease;
+}
+
+.sloth-studio-hitbox.has-guide {
+  outline: 1px dashed rgba(30, 64, 175, 0.34);
+}
+
+.sloth-studio-hitbox.is-hovered {
+  outline: 1.5px solid rgba(37, 99, 235, 0.82);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.sloth-studio-hitbox.is-selected {
+  outline: 2.5px solid #1E40AF;
+  background: rgba(30, 64, 175, 0.06);
+}
+
+.sloth-studio-layer-tag {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  background: rgba(30, 64, 175, 0.9);
+  color: #FFFFFF;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  line-height: 1.25;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+.sloth-studio-layer-tag.is-selected {
+  background: #1E40AF;
+  font-weight: 600;
+}
+
+.sloth-tiny-btn {
+  padding: 2px 5px;
+  border: 1px solid #D5C9BC;
+  background: #FFFFFF;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.sloth-studio-hud {
+  position: absolute;
+  top: -26px;
+  right: 0;
+  background: #1E40AF;
+  color: #FFFFFF;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.sloth-resize-handle {
+  position: absolute;
+  background: #1E40AF;
+  border: 1.5px solid #FFFFFF;
+}
+
+.sloth-resize-handle.is-se {
+  right: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+  border-radius: 2px;
+}
+
+.sloth-resize-handle.is-e {
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 22px;
+  cursor: ew-resize;
+  border-radius: 2px;
+}
+
+.sloth-resize-handle.is-s {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 8px;
+  cursor: ns-resize;
+  border-radius: 2px;
+}
+
+.sloth-motionlab-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+}
+
+.sloth-motionlab-rail {
+  background: #F8FAFC;
+  border-right: 1px solid #CBD5E1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sloth-motionlab-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #F1F5F9;
+}
+
+/* === Keyframes & Physical Motion Styling for Dev 2 Motions === */
+.sloth-shelf-stage-wrap {
+  overflow: hidden;
+  background: #EEDAC8;
+}
+
+.sloth-shelf-stage-wrap > * {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  transform-origin: center center;
+}
+
+.sloth-shelf-stage-wrap.is-book-opening > * {
+  transform: scale(1.022);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* M01: Realistic damped-spring aperiodic tree shadow (driven via GPU transform ref in TreeShadowCanvas.tsx) */
+.sloth-tree-canopy {
+  transform-origin: 0% 6%;
+}
+
+/* M02 & M03: Full-library visually-clipped continuous chronological bookshelf carousel (60fps GPU translate3d) */
+.sloth-bookshelf-viewport {
+  position: relative;
+  max-width: 100%;
+  height: 100%;
+  /* Preserve headroom above books for hover lift + floating tooltips while clipping horizontally cleanly to whole spines */
+  padding-top: 56px;
+  margin-top: -56px;
+  padding-bottom: 24px;
+  margin-bottom: -24px;
+  box-sizing: content-box;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+  transition: width var(--sloth-shelf-dur, 480ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sloth-bookshelf-track {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  will-change: transform;
+  transition: transform var(--sloth-shelf-dur, 480ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sloth-shelf-book {
+  flex-shrink: 0;
+  position: relative;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    width var(--sloth-shelf-dur, 460ms) cubic-bezier(0.22, 1, 0.36, 1),
+    height var(--sloth-shelf-dur, 460ms) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--sloth-hover-dur, 200ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease;
+}
+
+.sloth-shelf-book.is-lifted {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 55ms ease;
+}
+
+.sloth-shelf-book-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sloth-book-face-spine {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sloth-book-face-cover {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  pointer-events: none;
+  box-shadow: -4px 8px 18px rgba(42, 24, 10, 0.28);
+}
+
+.sloth-spine-tooltip {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E1A17;
+  color: #FEFAF7;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* M04: 100% GPU-Composited 6-Slice Curved Flexible Paper Book Opening (0ms JS CPU / locked 60-120fps!) */
+.sloth-app-root.is-book-transitioning {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sloth-transition-shelf-underlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #EEDAC8;
+  will-change: transform, opacity;
+  animation: slothUnderlayRecede var(--open-dur, 580ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sloth-page-transition-stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sloth-page-transition-stage.is-book-unfolding {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.sloth-page-transition-stage.is-book-preparing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sloth-page-transition-stage.is-book-running {
+  will-change: transform;
+  animation: slothGpuBookScale var(--open-dur, 580ms) cubic-bezier(0.22, 0.9, 0.28, 1) forwards;
+}
+
+.sloth-page-live-inner {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sloth-page-live-inner.is-book-unfolding {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #EBE4E0 0%, #EBE4E0 50%, #FBF2EE 50%, #FBF2EE 100%);
+  clip-path: inset(0 0 0 50%);
+  will-change: clip-path;
+}
+
+.sloth-gpu-paper-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  perspective: 260vw;
+  transform-style: preserve-3d;
+}
+
+/* 12% oversized bleed around spread so curved 3D WebGL paper roll never clips at canvas edges */
+.sloth-webgl-paper-canvas {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Sleek hollow dark-leather outer hardcover rim synchronized frame-for-frame with WebGL paper sweep */
+.sloth-gpu-book-rim {
+  position: absolute;
+  inset: -8px;
+  border: 9px solid #1C1714;
+  border-radius: 7px;
+  box-shadow: 0 22px 48px rgba(20, 12, 6, 0.36);
+  clip-path: inset(-54px -54px -54px 50%);
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+/* Non-WebGL / jsdom single-sheet smooth fallback (zero origami folds) */
+.sloth-fallback-single-leaf {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: slothFallbackLeafTurn var(--open-dur, 580ms) cubic-bezier(0.24, 0.1, 0.2, 1) forwards;
+}
+
+.sloth-gpu-slice-front {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateZ(0.6px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sloth-gpu-slice-title-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 5.5% 7% 5.5% 9%;
+  pointer-events: none;
+}
+
+.sloth-gpu-cover-given {
+  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-size: clamp(14px, 1.4vw, 21px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E7C888;
+  text-shadow: 0 1px 4px rgba(10, 8, 6, 0.65);
+  margin-bottom: 6px;
+}
+
+.sloth-gpu-cover-surname {
+  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-size: clamp(46px, 5.6vw, 84px);
+  line-height: 0.98;
+  font-weight: 400;
+  color: #F2E8D8;
+  text-shadow: 0 2px 12px rgba(10, 8, 6, 0.58);
+}
+
+.sloth-gpu-slice-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(0.6px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(90deg, #E8DDD0 0%, #F7F1E8 22%, #FAF5EE 100%);
+  animation: slothFallbackBackFade var(--open-dur, 580ms) ease-out forwards;
+}
+
+@keyframes slothUnderlayRecede {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.03);
+    opacity: 0.42;
+  }
+}
+
+@keyframes slothGpuBookScale {
+  0% {
+    transform: translate3d(var(--book-start-dx, 0px), var(--book-start-dy, 0px), 0)
+      scale(var(--book-start-scale, 0.62));
+  }
+  28% {
+    transform: translate3d(0, -14px, 0) scale(0.84);
+  }
+  68% {
+    transform: translate3d(0, -4px, 0) scale(0.88);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slothFallbackLeafTurn {
+  0%,
+  5% {
+    transform: rotateY(0deg);
+  }
+  80%,
+  100% {
+    transform: rotateY(-179deg);
+  }
+}
+
+@keyframes slothFallbackBackFade {
+  0%,
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Subtle physical book-spine ambient occlusion shadow along x=720px on open Reader spreads */
+[data-page-layout="reader-catalog"] .sloth-stage-canvas::before,
+[data-page-layout="reader-analysis"] .sloth-stage-canvas::before {
+  content: '';
+  position: absolute;
+  left: 702px;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  background: linear-gradient(
+    90deg,
+    rgba(64, 48, 34, 0) 0%,
+    rgba(64, 48, 34, 0.055) 44%,
+    rgba(48, 34, 22, 0.1) 50%,
+    rgba(64, 48, 34, 0.045) 56%,
+    rgba(64, 48, 34, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes slothSoftFadeIn {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slothSlideSwap {
+  from {
+    opacity: 0.4;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

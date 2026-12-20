@@ -1,0 +1,45 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "stories",
+  "title": { "zh": "音乐小故事与漫画", "en": "Music Stories & Comics" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #EBE4E0 0%, #EBE4E0 32%, #FBF2EE 32%, #FBF2EE 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "stories_header",
+      "name": "音乐小故事标题",
+      "kind": "text",
+      "slot": "stories.header",
+      "visible": true,
+      "frame": { "x": 48, "y": 20, "w": 390, "h": 40, "zIndex": 18, "mobileOrder": 1 },
+      "style": { "fontSize": 24, "fontWeight": 500, "color": "#161412" },
+      "content": { "zh": "音乐小故事 · 漫画", "en": "Music Stories & Comics" }
+    },
+    {
+      "id": "stories_sidebar",
+      "name": "故事目录与主题筛选",
+      "kind": "widget",
+      "slot": "stories.listSidebar",
+      "visible": true,
+      "frame": { "x": 48, "y": 74, "w": 384, "h": 642, "zIndex": 18, "mobileOrder": 2 },
+      "style": {}
+    },
+    {
+      "id": "stories_reader",
+      "name": "单栏故事与纵向漫画阅读区",
+      "kind": "widget",
+      "slot": "stories.readerColumn",
+      "visible": true,
+      "frame": { "x": 500, "y": 32, "w": 892, "h": 684, "zIndex": 18, "mobileOrder": 3 },
+      "style": {
+        "backgroundColor": "transparent",
+        "padding": "12px 24px"
+      }
+    }
+  ]
+}

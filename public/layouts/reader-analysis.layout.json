@@ -1,0 +1,103 @@
+{
+  "$schema": "./layout.schema.json",
+  "schemaVersion": "1.0",
+  "pageId": "reader-analysis",
+  "title": { "zh": "读谱页 · 器乐与艺术歌曲分析", "en": "Score Reader · Analysis & Lyrics" },
+  "canvas": {
+    "width": 1440,
+    "height": 744,
+    "background": "linear-gradient(90deg, #EBE4E0 0%, #EBE4E0 50%, #FBF2EE 50%, #FBF2EE 100%)"
+  },
+  "updatedAt": "2026-12-20T05:45:00.000Z",
+  "layers": [
+    {
+      "id": "ra_back_shelf",
+      "name": "返回书架按钮",
+      "kind": "button",
+      "slot": "reader.backToShelfBtn",
+      "visible": true,
+      "frame": { "x": 45, "y": 24, "w": 128, "h": 30, "zIndex": 22, "mobileOrder": 1 },
+      "style": { "fontSize": 15, "color": "#262320", "backgroundColor": "transparent", "hoverColor": "#1E3A6D" },
+      "content": { "zh": "← 返回书架", "en": "← Back to Shelf" }
+    },
+    {
+      "id": "ra_score_stage",
+      "name": "左栏 A4 手写标注谱舞台",
+      "kind": "widget",
+      "slot": "reader.scoreStage",
+      "visible": true,
+      "frame": { "x": 168, "y": 57, "w": 418, "h": 609, "zIndex": 16, "mobileOrder": 2 },
+      "style": {
+        "backgroundColor": "#FCF9F4",
+        "borderRadius": 4,
+        "boxShadow": "0 14px 34px rgba(42, 32, 24, 0.14)"
+      }
+    },
+    {
+      "id": "ra_zoom_controls",
+      "name": "谱页缩放与全屏控件",
+      "kind": "widget",
+      "slot": "reader.zoomControls",
+      "visible": true,
+      "frame": { "x": 274, "y": 684, "w": 96, "h": 30, "zIndex": 22, "mobileOrder": 3 },
+      "style": { "fontSize": 14, "color": "#2D2722" }
+    },
+    {
+      "id": "ra_page_controls",
+      "name": "谱页翻页控件",
+      "kind": "widget",
+      "slot": "reader.pageControls",
+      "visible": true,
+      "frame": { "x": 376, "y": 684, "w": 124, "h": 30, "zIndex": 22, "mobileOrder": 4 },
+      "style": { "fontSize": 14, "color": "#2D2722" }
+    },
+    {
+      "id": "ra_back_catalog",
+      "name": "返回作品目录按钮",
+      "kind": "button",
+      "slot": "reader.backToCatalogBtn",
+      "visible": true,
+      "frame": { "x": 762, "y": 24, "w": 164, "h": 30, "zIndex": 22, "mobileOrder": 5 },
+      "style": { "fontSize": 15, "color": "#262320", "backgroundColor": "transparent", "hoverColor": "#1E3A6D" },
+      "content": { "zh": "← 返回作品目录", "en": "← Back to Catalog" }
+    },
+    {
+      "id": "ra_work_heading",
+      "name": "作品标题与出处",
+      "kind": "widget",
+      "slot": "reader.workHeading",
+      "visible": true,
+      "frame": { "x": 766, "y": 72, "w": 626, "h": 110, "zIndex": 18, "mobileOrder": 6 },
+      "style": { "color": "#161412" }
+    },
+    {
+      "id": "ra_analysis_scroll",
+      "name": "独立滚动分析与歌词对译正文区",
+      "kind": "widget",
+      "slot": "reader.analysisScroll",
+      "visible": true,
+      "frame": { "x": 766, "y": 196, "w": 626, "h": 448, "zIndex": 16, "mobileOrder": 7 },
+      "style": { "fontSize": 17, "lineHeight": 1.68, "color": "#22262E" }
+    },
+    {
+      "id": "ra_full_article_btn",
+      "name": "完整分析文章入口",
+      "kind": "button",
+      "slot": "reader.fullArticleBtn",
+      "visible": true,
+      "frame": { "x": 766, "y": 668, "w": 150, "h": 36, "zIndex": 24, "mobileOrder": 8 },
+      "style": { "fontSize": 16, "fontWeight": 500, "color": "#1A1816", "backgroundColor": "transparent", "hoverColor": "#1E3A6D" },
+      "content": { "zh": "完整分析文章 ↗", "en": "Full Analysis Article ↗" }
+    },
+    {
+      "id": "ra_download_score_btn",
+      "name": "标注谱下载入口",
+      "kind": "button",
+      "slot": "reader.downloadScoreBtn",
+      "visible": true,
+      "frame": { "x": 946, "y": 668, "w": 148, "h": 36, "zIndex": 24, "mobileOrder": 9 },
+      "style": { "fontSize": 16, "fontWeight": 500, "color": "#1A1816", "backgroundColor": "transparent", "hoverColor": "#1E3A6D" },
+      "content": { "zh": "标注谱下载 ↓", "en": "Annotated Score ↓" }
+    }
+  ]
+}

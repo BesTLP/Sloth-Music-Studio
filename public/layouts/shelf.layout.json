@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0",
+  "pageId": "shelf",
+  "title": {
+    "zh": "作曲家书架首页",
+    "en": "Composer Bookshelf Home"
+  },
+  "canvas": {
+    "width": 1440,
+    "height": 812,
+    "background": "linear-gradient(90deg, #FAE0C7 0%, #F1D3B9 55%, #E7C6AC 100%)"
+  },
+  "updatedAt": "2026-12-20T13:58:34.334Z",
+  "layers": [
+    {
+      "id": "shelf_tree_shadow",
+      "name": "微风树影与暖阳窗框投影层",
+      "kind": "widget",
+      "slot": "shelf.treeShadow",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 812,
+        "zIndex": 4,
+        "mobileHidden": true
+      },
+      "style": {
+        "opacity": 1
+      }
+    },
+    {
+      "id": "shelf_sub_brand",
+      "name": "副标题 THE COMPOSER LIBRARY",
+      "kind": "text",
+      "slot": "shelf.subBrand",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 40,
+        "y": 65,
+        "w": 296,
+        "h": 22,
+        "zIndex": 14,
+        "mobileOrder": 1
+      },
+      "style": {
+        "fontFamily": "Georgia, 'Cormorant Garamond', serif",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "letterSpacing": "0.16em",
+        "color": "#342B24"
+      },
+      "content": {
+        "zh": "THE COMPOSER LIBRARY",
+        "en": "THE COMPOSER LIBRARY"
+      }
+    },
+    {
+      "id": "shelf_composer_dd",
+      "name": "作曲家 A–Z 索引下拉",
+      "kind": "widget",
+      "slot": "shelf.composerDropdown",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 1168,
+        "y": 60,
+        "w": 102,
+        "h": 30,
+        "zIndex": 30,
+        "mobileOrder": 2
+      },
+      "style": {
+        "fontSize": 15,
+        "color": "#26201C",
+        "backgroundColor": "transparent"
+      },
+      "content": {
+        "zh": "作曲家",
+        "en": "Composers"
+      }
+    },
+    {
+      "id": "shelf_period_dd",
+      "name": "时期筛选下拉",
+      "kind": "widget",
+      "slot": "shelf.periodDropdown",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 1274,
+        "y": 60,
+        "w": 132,
+        "h": 30,
+        "zIndex": 30,
+        "mobileOrder": 3
+      },
+      "style": {
+        "fontSize": 15,
+        "color": "#26201C",
+        "backgroundColor": "transparent"
+      },
+      "content": {
+        "zh": "巴洛克",
+        "en": "Baroque"
+      }
+    },
+    {
+      "id": "shelf_prev_btn",
+      "name": "上一册箭头",
+      "kind": "button",
+      "slot": "shelf.prevBookBtn",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 60,
+        "y": 334,
+        "w": 30,
+        "h": 28,
+        "zIndex": 22,
+        "mobileOrder": 5
+      },
+      "style": {
+        "fontSize": 16,
+        "color": "#1E1A17",
+        "backgroundColor": "transparent",
+        "borderRadius": 6
+      },
+      "content": {
+        "zh": "←",
+        "en": "←"
+      }
+    },
+    {
+      "id": "shelf_counter",
+      "name": "书架序号 01 —— 09",
+      "kind": "widget",
+      "slot": "shelf.counter",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 92,
+        "y": 335,
+        "w": 122,
+        "h": 26,
+        "zIndex": 20,
+        "mobileOrder": 6
+      },
+      "style": {
+        "fontFamily": "Georgia, serif",
+        "fontSize": 15,
+        "color": "#1E1A17",
+        "letterSpacing": "0.06em"
+      }
+    },
+    {
+      "id": "shelf_next_btn",
+      "name": "下一册箭头",
+      "kind": "button",
+      "slot": "shelf.nextBookBtn",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 216,
+        "y": 334,
+        "w": 30,
+        "h": 28,
+        "zIndex": 22,
+        "mobileOrder": 7
+      },
+      "style": {
+        "fontSize": 16,
+        "color": "#1E1A17",
+        "backgroundColor": "transparent",
+        "borderRadius": 6
+      },
+      "content": {
+        "zh": "→",
+        "en": "→"
+      }
+    },
+    {
+      "id": "shelf_composer_orig",
+      "name": "作曲家原文姓名",
+      "kind": "widget",
+      "slot": "shelf.composerOriginalName",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 56,
+        "y": 368,
+        "w": 440,
+        "h": 134,
+        "zIndex": 20,
+        "mobileOrder": 8
+      },
+      "style": {
+        "fontFamily": "Georgia, 'Cormorant Garamond', serif",
+        "fontSize": 52,
+        "fontWeight": 400,
+        "lineHeight": 1.1,
+        "color": "#141210"
+      }
+    },
+    {
+      "id": "shelf_composer_zh",
+      "name": "作曲家中文名与生卒年",
+      "kind": "widget",
+      "slot": "shelf.composerZhMeta",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 64,
+        "y": 518,
+        "w": 340,
+        "h": 34,
+        "zIndex": 20,
+        "mobileOrder": 9
+      },
+      "style": {
+        "fontSize": 21,
+        "fontWeight": 400,
+        "color": "#26201C",
+        "letterSpacing": "0.04em"
+      }
+    },
+    {
+      "id": "shelf_open_btn",
+      "name": "打开作品集按钮",
+      "kind": "button",
+      "slot": "shelf.openCollectionBtn",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 64,
+        "y": 572,
+        "w": 138,
+        "h": 36,
+        "zIndex": 24,
+        "mobileOrder": 10
+      },
+      "style": {
+        "fontSize": 17,
+        "fontWeight": 500,
+        "color": "#161412",
+        "backgroundColor": "transparent",
+        "border": "0px solid transparent",
+        "padding": "2px 0",
+        "hoverColor": "#1E3A6D"
+      },
+      "content": {
+        "zh": "打开作品集 ↗",
+        "en": "Open Collection ↗"
+      }
+    },
+    {
+      "id": "shelf_book_stage",
+      "name": "3D 书架舞台（按时间固定排序 · 原地展开）",
+      "kind": "widget",
+      "slot": "shelf.bookStage",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 526,
+        "y": 126,
+        "w": 894,
+        "h": 540,
+        "zIndex": 18,
+        "mobileOrder": 4
+      },
+      "style": {}
+    },
+    {
+      "id": "shelf_wood_plank",
+      "name": "实木搁板",
+      "kind": "widget",
+      "slot": "shelf.woodenShelf",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 0,
+        "y": 664,
+        "w": 1440,
+        "h": 66,
+        "zIndex": 15,
+        "mobileHidden": true
+      },
+      "style": {}
+    },
+    {
+      "id": "shelf_period_label",
+      "name": "底部时期中英标签",
+      "kind": "widget",
+      "slot": "shelf.periodLabel",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 52,
+        "y": 748,
+        "w": 240,
+        "h": 30,
+        "zIndex": 20,
+        "mobileOrder": 11
+      },
+      "style": {
+        "fontSize": 16,
+        "color": "#2E251F",
+        "letterSpacing": "0.08em"
+      }
+    },
+    {
+      "id": "shelf_timeline",
+      "name": "底部年代时间轴",
+      "kind": "widget",
+      "slot": "shelf.timeline",
+      "locked": false,
+      "visible": true,
+      "frame": {
+        "x": 329,
+        "y": 738,
+        "w": 1064,
+        "h": 58,
+        "zIndex": 22,
+        "mobileOrder": 12
+      },
+      "style": {
+        "color": "#2A221C"
+      }
+    }
+  ]
+}
